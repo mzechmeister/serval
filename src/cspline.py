@@ -112,7 +112,7 @@ def cbspline_Bk(x, K, xmin=None, xmax=None, fix=True):
    G = np.empty((4,)+ x.shape, order='F')
 
    if fix:
-      idx = np.where(kk==K-1)
+      idx = np.where(np.atleast_1d(kk==K-1))
       if idx[0].size:
          kk[idx] -= 1
          pp[idx] = 1   # it should be zero before
@@ -242,8 +242,7 @@ class spl:
       if x is None:
          # return knot values
          # for last knot append the end point of last interval a + b*1 + c*1^2 + d*1^3
-         #y = np.r_[A[0], np.sum(zip(*A)[-1])]
-         y = np.r_[A[0], np.sum(a[-1] for a in A)]
+         y = np.r_[A[0], sum(a[-1] for a in A)]
       else:
          x = (self.K-1)/(self.xmax-self.xmin) * (x-self.xmin)
          k, p = divmod(x, 1)
@@ -315,7 +314,7 @@ class ucbspl:
    >>> cs(cs.xk)
    array([0., 0., 0., 1., 4., 1., 0., 0., 0., 0.])
    >>> cs(5), cs([4.3,5.5])
-   (1.0, array([3.541, 0.125]))
+   (np.float64(1.0), array([3.541, 0.125]))
    >>> x = np.r_[:10:0.1]
    >>> gplot(x, cs(x), 'w lp,', cs.xk, cs(), 'pt 7 lt 3')
 
@@ -986,7 +985,7 @@ if __name__ == "__main__":
    example()
 
 
-'''
+r'''
       x    x    x    x    x    x    x    x
      /|\  / \  / \  / \  / \  / \  / \  /|\
     / | \/   \/   \/   \/   \/   \/   \/ | \
