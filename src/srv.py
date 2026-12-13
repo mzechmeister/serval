@@ -86,7 +86,7 @@ class srv:
 
       nn = [n for (n,t) in enumerate(bjd) if t in self.allrv[:,0]]
       try:
-          self.info = np.genfromtxt(pre+'.info.csv', dtype=None, delimiter=';', encoding=None)[nn]
+          self.info = np.genfromtxt(pre+'.info.csv', dtype=None, delimiter=';', encoding=None, ndmin=1)[nn]
           self.info.dtype.names = ('timeid', 'bjd', 'berv', 'sn55', 'obj', 'exptime', 'ccf.mask', 'flag', 'airmass', 'ra', 'de', 'sunalt', 'moonsep', 'moonphase')
           self.sunalt = self.info['sunalt']
           self.moonsep = self.info['moonsep']
