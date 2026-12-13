@@ -556,11 +556,11 @@ class srv:
       if 1:
          gplot.key('tit "%s"'%self.keytitle)
          gplot.xlabel('"BJD - 2 450 000"').ylabel('"RV [m/s]"')
-         #gplot(';set ytics nomirr; set y2tics;', flush='')
-         gplot(prebjd-2450000, preRVc, pree_RVc, 'us 1:2:3 w e pt 5 lt 3 t "preRVc (rms = %1.3g m/s)"'% mlrms(preRVc, e=pree_RVc)[0])
-#         ogplot(bjd-2450000, RVc-np.median(RVc)+np.median(drsRVc), e_RVc, ' us 1:2:3 w e pt 7 lt 1 t "RVc-med(RVc)+med(DRS)"')
-         ogplot(bjd-2450000, RVc-np.median(RVc)+np.median(preRVc), e_RVc, ' us 1:2:3 w e pt 7 lt 1 t "RVc (rms = %1.3g m/s)"'%self.mlrms[0])
-         pause('rv ', self.tag)
+         gplot-(prebjd-2450000, preRVc, pree_RVc, 'us 1:2:3 w e pt 5 lt 1 t "preRVc (rms = %1.3g m/s)"'% mlrms(preRVc, e=pree_RVc)[0])
+         gplot+(bjd-2450000, RVc-np.median(RVc)+np.median(preRVc), e_RVc, ' us 1:2:3 w e pt 7 lt 3 t "RVc (rms = %1.3g m/s)"'%self.mlrms[0])
+         RVdiff = RVc-np.median(RVc)-preRVc+np.median(preRVc)
+         gplot+(bjd-2450000, RVdiff, ' us 1:2 pt 7 ps 0.5  lt 9  t "RVc - RVpre (rms = %1.3g m/s)"'% mlrms(RVdiff, e=e_RVc)[0])
+         pause('pre ', self.tag)
 
    def spaghetti(self):
          o = np.tile(self.orders, (self.rvc.shape[0],1))
