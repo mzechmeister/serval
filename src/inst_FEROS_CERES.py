@@ -47,7 +47,8 @@ def scan(self, s, pfits=True):
       self.drsberv = hdr.get('BARYCENTRIC CORRECTION (KM/S)', np.nan)
       self.drsbjd = hdr.get('MBJD', np.nan) + 2400000.5  # same as MJD!?
       self.dateobs = hdr['HIERARCH SHUTTER START DATE'] + 'T' + hdr['HIERARCH SHUTTER START UT']
-      self.mjd = hdr.get('HIERARCH MJD')
+      # CERES gives the middle of the exposure, but start is needed
+      self.mjd = hdr['HIERARCH MJD'] - hdr['HIERARCH TEXP (S)']/2/86400
       self.drift = np.nan
       self.e_drift = np.nan
       self.fileid = self.dateobs
