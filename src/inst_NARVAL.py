@@ -50,7 +50,7 @@ def data(self, orders=None, pfits=True):
        _data = np.fromfile(f, sep=" ")
 
    w_air, f, e = _data.reshape(-1, 3).T
-   w = airtovac(w_air*10*(1.000-self.drsberv/3e5 ))  # or /(1+berv)?
+   w = airtovac(w_air*10 / (1+self.drsberv/299_792.458))   # undo berv correction
 
    # find the jumps and split into orders
    idx = list(np.where(abs(np.diff(w)) > 0.1)[0]+1)
