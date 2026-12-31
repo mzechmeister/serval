@@ -1602,6 +1602,7 @@ def serval():
          tpl = outdir + obj + '.tpl' + fibsuf + '.fits'
 
          ntset = len(spoklist[tset])
+         RVt = RV[:nspecok][tset]   # RVs of the spectra in tset
          spt.header['HIERARCH SERVAL OFAC'] = (ofac, 'oversampling factor per raw pixel')
          spt.header['HIERARCH SERVAL PSPLLAM'] = (pspllam, 'smoothing value of the psline')
          spt.header['HIERARCH SERVAL UTC'] = (datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%S"), 'time of coadding')
@@ -1667,10 +1668,10 @@ def serval():
                bmod[n][skymsk(sp.w)>0.01] |= flag.sky
                # see https://github.com/mzechmeister/serval/issues/19#issuecomment-452661455
                # note in this step the RVs have reverted signs.
-               bmod[n][tellmask(dopshift(redshift(sp.w, vo=sp.berv, ve=RV[n]/1000.), spt.berv))>0.01] |= flag.badT
-               bmod[n][skymsk(dopshift(redshift(sp.w, vo=sp.berv, ve=RV[n]/1000.), spt.berv))>0.01] |= flag.badT
+               bmod[n][tellmask(dopshift(redshift(sp.w, vo=sp.berv, ve=RVt[n]/1000.), spt.berv))>0.01] |= flag.badT
+               bmod[n][skymsk(dopshift(redshift(sp.w, vo=sp.berv, ve=RVt[n]/1000.), spt.berv))>0.01] |= flag.badT
 
-               w2 = redshift(sp.w, vo=sp.berv, ve=RV[n]/1000.)   # correct also for stellar rv
+               w2 = redshift(sp.w, vo=sp.berv, ve=RVt[n]/1000.)   # correct also for stellar rv
                i0 = np.searchsorted(w2, TPL[o].wk[0]) - 1   # w2 must be oversized
                if i0<0:
                   i0 = 0
@@ -1679,7 +1680,7 @@ def serval():
                bmod[n][:i0] |= flag.out
                bmod[n][ie:] |= flag.out
                if np.sum(sp.f[pind]<0) > 0.4*pind.size:
-                  print('too many negative data points in n=%s, o=%s, RV=%s; skipping order' % (n, o, RV[n]))
+                  print('too many negative data points in n=%s, o=%s, RV=%s; skipping order' % (n, o, RVt[n]))
                   wmod[n] = np.nan
                   mod[n] = np.nan
                   emod[n] = np.nan
@@ -1692,7 +1693,7 @@ def serval():
                    pind = np.intersect1d(pind, ii)
                    #gplot(sp.w[i0:ie], sp.f[i0:ie],',',sp.w[i0:ie][uind],sp.f[i0:ie][uind],',',sp.w[i0:ie][pind], sp.f[i0:ie][pind])
                if not len(pind):
-                  print('no valid points in n=%s, o=%s, RV=%s; skipping order' % (n, o, RV[n]))
+                  print('no valid points in n=%s, o=%s, RV=%s; skipping order' % (n, o, RVt[n]))
                   if not safemode: pause()
                   break
 
@@ -1956,7 +1957,7 @@ def serval():
             yymod[ind] = ymod
             for n,sp in enumerate(spoklist[tset]):
                if sp.sn55 < 400 and ind[n].any():
-                  spt.header['HIERARCH COADD FILE %03i' % (n+1)] = (sp.timeid, 'rv = %0.5f km/s' % (-RV[n]/1000.))
+                  spt.header['HIERARCH COADD FILE %03i' % (n+1)] = (sp.timeid, 'rv = %0.5f km/s' % (-RVt[n]/1000.))
                   iind = (n, ind[n])   # a short-cut for the indexing
                   signal = wmean(mod[iind], 1/emod[iind]**2)  # the signal
                   noise = wrms(mod[iind]-yymod[iind], emod[iind])   # the noise
