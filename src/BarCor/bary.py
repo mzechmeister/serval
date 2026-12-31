@@ -59,7 +59,7 @@ def bary(dateobs, rammss, demmss, inst, epoch=2000, exptime=0.0, pma=0.0, pmd=0.
    >>> bary.bary('2016-02-04T05:55:21', (17.0, 57.0, 48.4997994034), (4.0, 41.0, 36.111354228), 'PASS', epoch=2000, exptime=450.1, pma=-802.803, pmd=10362.542, obsloc={'lat':-2.5463, 'lon':37.2236, 'elevation':2168.})
 
    '''
-   instnum = {'HARPS':14, 'HARPN':17,  'HPF':18, 'CARM_VIS':16, 'CARM_NIR':16, 'FIES':16}.get(inst, 0)
+   instnum = {'HARPS':14, 'HARPN':17,  'HPF':18, 'CARM_VIS':16, 'CARM_NIR':16, 'FIES':13}.get(inst, 0)
 
    if type(rammss) is str:
       if ':' in rammss:

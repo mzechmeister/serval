@@ -31,6 +31,7 @@ def scan(self, s, pfits=True):
     self.de = hdr0['DEC']
     self.airmass = hdr0['AIRMASS']
     self.exptime = float(hdr0['AEXPTIME'])   # floats are strings in header?
+    self.tmmean = 0.5
     self.timeid = self.dateobs.replace(" ", "T")
     self.sn55 = 55
 

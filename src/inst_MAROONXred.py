@@ -9,7 +9,7 @@ pat = "*.hdf"
 
 name = inst = 'MAROONXred'
 obsname = 'geminiN'   # for barycorrpy
-obsloc = dict(lat=19.82396, lon=155.46984, elevation=4213.)   # https://en.wikipedia.org/wiki/Gemini_Observatory
+obsloc = dict(lat=19.82396, lon=-155.46984, elevation=4213.)   # https://en.wikipedia.org/wiki/Gemini_Observatory
 
 snmax = 800
 

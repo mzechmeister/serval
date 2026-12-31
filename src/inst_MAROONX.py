@@ -9,7 +9,7 @@ pat = "*.hdf"
 
 name = inst = __name__[5:]
 obsname = 'geminiN'   # for barycorrpy
-obsloc = dict(lat=19.82396, lon=155.46984, elevation=4213.)   # https://en.wikipedia.org/wiki/Gemini_Observatory
+obsloc = dict(lat=19.82396, lon=-155.46984, elevation=4213.)   # https://en.wikipedia.org/wiki/Gemini_Observatory
 
 fibs = ['fiber_2', 'fiber_3', 'fiber_4']
 nfibs = len(fibs)
