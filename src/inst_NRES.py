@@ -23,7 +23,7 @@ def scan(self, filename, pfits=True):
     elif self.site == 'elp':
         obsloc = dict(lat=30.669497322, lon=-104.020166586, elevation=2077)
     elif self.site == "lsc":
-        obsloc = dict(lat=30.2379, lon=70.7337, elevation=2738)
+        obsloc = dict(lat=-30.1674, lon=-70.8049, elevation=2201)   # Cerro Tololo
 
     self.instname = hdr['INSTRUME']
     print("instrument", self.instname)
